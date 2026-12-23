@@ -39,6 +39,7 @@ import org.redfx.strange.local.SimpleQuantumExecutionEnvironment;
 
 import java.util.List;
 import java.util.function.Function;
+import java.util.logging.Logger;
 
 /**
  * <p>Classic class.</p>
@@ -47,7 +48,9 @@ import java.util.function.Function;
  * @version $Id: $Id
  */
 public class Classic {
-    
+
+    private static final Logger LOG = Logger.getLogger(Classic.class.getName());
+
     private static QuantumExecutionEnvironment qee = new SimpleQuantumExecutionEnvironment();
             
     /**
@@ -219,10 +222,14 @@ public class Classic {
         while ((p == 0) && tries < maxtries) {
             p = measurePeriod(a, mod);
             if (p ==0) {
-                System.err.println("We measured a periodicity of 0, and have to start over.");
+                LOG.info("We measured a periodicity of 0, and have to start over.");
+                tries++;
             }
         }
-        if (p ==0) return -1;
+        if (p == 0) {
+            LOG.warning("Could not find a periodicity after " + maxtries);
+            return -1;
+        }
         int period = Computations.fraction(p, mod);
         return period;
     }
