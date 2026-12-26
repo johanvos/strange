@@ -1,7 +1,7 @@
 GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
 Strange,org.redfx.strange.cloud,CloudlinkQuantumExecutionEnvironment,3,0,0,0,1,0,1,0,1,0
 Strange,org.redfx.strange.cloud,ResultConverter,3,0,0,0,1,0,1,0,1,0
-Strange,org.redfx.strange.algorithm,Classic,303,620,25,53,58,107,18,33,5,7
+Strange,org.redfx.strange.algorithm,Classic,308,624,25,53,61,108,18,33,5,7
 Strange,org.redfx.strange,BlockGate,47,79,2,2,11,23,9,14,8,13
 Strange,org.redfx.strange,Result,75,292,8,32,16,65,10,24,5,9
 Strange,org.redfx.strange,Program,40,175,1,15,10,42,4,19,3,12
@@ -33,11 +33,11 @@ Strange,org.redfx.strange.gate,InvFourier,0,9,0,0,0,3,0,1,0,1
 Strange,org.redfx.strange.gate,Y,0,41,0,0,0,5,0,3,0,3
 Strange,org.redfx.strange.gate,Mul,0,138,0,6,0,21,0,5,0,2
 Strange,org.redfx.strange.gate,Cz,93,100,0,0,2,6,1,3,1,3
-Strange,org.redfx.strange.gate,Toffoli,0,314,0,0,0,7,0,5,0,5
 Strange,org.redfx.strange.gate,Rotation,16,190,1,3,4,13,3,4,2,2
-Strange,org.redfx.strange.gate,Cnot,6,118,0,0,2,11,2,6,2,6
+Strange,org.redfx.strange.gate,Toffoli,0,314,0,0,0,7,0,5,0,5
 Strange,org.redfx.strange.gate,Swap,94,95,0,0,3,4,2,2,2,2
 Strange,org.redfx.strange.gate,Z,0,41,0,0,0,5,0,3,0,3
+Strange,org.redfx.strange.gate,Cnot,6,118,0,0,2,11,2,6,2,6
 Strange,org.redfx.strange.gate,Add,2,239,3,11,1,37,4,10,1,6
 Strange,org.redfx.strange.gate,RotationZ,0,10,0,0,0,3,0,2,0,2
 Strange,org.redfx.strange.gate,RotationY,0,10,0,0,0,3,0,2,0,2
@@ -46,8 +46,8 @@ Strange,org.redfx.strange.gate,SingleQubitMatrixGate,0,23,0,0,0,8,0,4,0,4
 Strange,org.redfx.strange.gate,Fourier,10,234,2,18,4,36,2,18,1,9
 Strange,org.redfx.strange.gate,Hadamard,0,39,0,0,0,5,0,3,0,3
 Strange,org.redfx.strange.gate,InformalGate,16,23,0,0,8,6,7,2,7,2
-Strange,org.redfx.strange.gate,Oracle,45,109,2,8,13,26,9,12,8,8
 Strange,org.redfx.strange.gate,ThreeQubitGate,42,59,8,0,12,11,11,7,7,7
+Strange,org.redfx.strange.gate,Oracle,45,109,2,8,13,26,9,12,8,8
 Strange,org.redfx.strange.gate,AddIntegerModulus,0,225,0,2,0,29,0,3,0,2
 Strange,org.redfx.strange.gate,AddInteger,30,254,6,16,4,48,7,11,1,6
 Strange,org.redfx.strange.local,Computations,653,1909,61,205,127,397,50,121,9,29
