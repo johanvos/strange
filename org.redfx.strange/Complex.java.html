@@ -282,7 +282,6 @@ public final class Complex {
 
 <span class="fc" id="L283">        return answer;</span>
     }
-
     /**
      * &lt;p&gt;conjugateTranspose.&lt;/p&gt;
      *
@@ -290,16 +289,16 @@ public final class Complex {
      * @return an array of {@link org.redfx.strange.Complex} objects
      */
     public static Complex[][] conjugateTranspose(Complex[][] src) {
-<span class="fc" id="L293">        int d0 = src.length;</span>
-<span class="fc" id="L294">        int d1 = src[0].length;</span>
-<span class="fc" id="L295">        Complex[][] answer = new Complex[d1][d0];</span>
-<span class="fc bfc" id="L296" title="All 2 branches covered.">        for (int i = 0; i &lt; d0; i++) {</span>
-<span class="fc bfc" id="L297" title="All 2 branches covered.">            for (int j = 0; j &lt; d1; j++) {</span>
-<span class="fc" id="L298">                Complex c = src[i][j];</span>
-<span class="fc" id="L299">                answer[j][i] = new Complex(c.r, -1 * c.i);</span>
+<span class="fc" id="L292">        int d0 = src.length;</span>
+<span class="fc" id="L293">        int d1 = src[0].length;</span>
+<span class="fc" id="L294">        Complex[][] answer = new Complex[d1][d0];</span>
+<span class="fc bfc" id="L295" title="All 2 branches covered.">        for (int i = 0; i &lt; d0; i++) {</span>
+<span class="fc bfc" id="L296" title="All 2 branches covered.">            for (int j = 0; j &lt; d1; j++) {</span>
+<span class="fc" id="L297">                Complex c = src[i][j];</span>
+<span class="fc" id="L298">                answer[j][i] = new Complex(c.r, -1 * c.i);</span>
             }
         }
-<span class="fc" id="L302">        return answer;</span>
+<span class="fc" id="L301">        return answer;</span>
     }
 
     /**
@@ -310,19 +309,19 @@ public final class Complex {
      * @return an array of {@link org.redfx.strange.Complex} objects
      */
     public static Complex[][] permutate0(Complex[][] matrix, PermutationGate pg) {
-<span class="nc" id="L313">        Complex[][] p = pg.getMatrix();</span>
-<span class="nc" id="L314">        int dim = p.length;</span>
-<span class="nc" id="L315">        Complex[][] answer = new Complex[dim][dim];</span>
-<span class="nc bnc" id="L316" title="All 2 branches missed.">        for (int i = 0; i &lt; dim; i++) {</span>
-<span class="nc" id="L317">            int idx = 0;</span>
-<span class="nc bnc" id="L318" title="All 2 branches missed.">            while (p[i][idx].equals(Complex.ZERO)) {</span>
-<span class="nc" id="L319">                idx++;</span>
+<span class="nc" id="L312">        Complex[][] p = pg.getMatrix();</span>
+<span class="nc" id="L313">        int dim = p.length;</span>
+<span class="nc" id="L314">        Complex[][] answer = new Complex[dim][dim];</span>
+<span class="nc bnc" id="L315" title="All 2 branches missed.">        for (int i = 0; i &lt; dim; i++) {</span>
+<span class="nc" id="L316">            int idx = 0;</span>
+<span class="nc bnc" id="L317" title="All 2 branches missed.">            while (p[i][idx].equals(Complex.ZERO)) {</span>
+<span class="nc" id="L318">                idx++;</span>
             }
-<span class="nc bnc" id="L321" title="All 2 branches missed.">            for (int j = 0; j &lt; dim; j++) {</span>
-<span class="nc" id="L322">                answer[i][j] = matrix[idx][j];</span>
+<span class="nc bnc" id="L320" title="All 2 branches missed.">            for (int j = 0; j &lt; dim; j++) {</span>
+<span class="nc" id="L321">                answer[i][j] = matrix[idx][j];</span>
             }
         }
-<span class="nc" id="L325">        return answer;</span>
+<span class="nc" id="L324">        return answer;</span>
     }
 
     /**
@@ -333,32 +332,32 @@ public final class Complex {
      * @return an array of {@link org.redfx.strange.Complex} objects
      */
     public static Complex[][] permutate(PermutationGate pg, Complex[][] matrix) {
-<span class="fc" id="L336">        int a = pg.getIndex1();</span>
-<span class="fc" id="L337">        int b = pg.getIndex2();</span>
-<span class="fc" id="L338">        int amask = 1 &lt;&lt; a;</span>
-<span class="fc" id="L339">        int bmask = 1 &lt;&lt; b;</span>
-<span class="fc" id="L340">        int dim = matrix.length;</span>
+<span class="fc" id="L335">        int a = pg.getIndex1();</span>
+<span class="fc" id="L336">        int b = pg.getIndex2();</span>
+<span class="fc" id="L337">        int amask = 1 &lt;&lt; a;</span>
+<span class="fc" id="L338">        int bmask = 1 &lt;&lt; b;</span>
+<span class="fc" id="L339">        int dim = matrix.length;</span>
         Complex cp;
-<span class="fc" id="L342">        List&lt;Integer&gt; swapped = new LinkedList&lt;&gt;();</span>
-<span class="fc bfc" id="L343" title="All 2 branches covered.">        for (int i = 0; i &lt; dim; i++) {</span>
-<span class="fc" id="L344">            int j = i;</span>
-<span class="fc" id="L345">            int x = (amask &amp; i) / amask;</span>
-<span class="fc" id="L346">            int y = (bmask &amp; i) / bmask;</span>
-<span class="fc bfc" id="L347" title="All 2 branches covered.">            if (x != y) {</span>
-<span class="fc" id="L348">                j ^= amask;</span>
-<span class="fc" id="L349">                j ^= bmask;</span>
-<span class="fc bfc" id="L350" title="All 2 branches covered.">                if (!swapped.contains(j)) {</span>
-<span class="fc" id="L351">                    swapped.add(j);</span>
-<span class="fc" id="L352">                    swapped.add(i);</span>
-<span class="fc bfc" id="L353" title="All 2 branches covered.">                    for (int k = 0; k &lt; dim; k++) {</span>
-<span class="fc" id="L354">                        cp = matrix[k][i];</span>
-<span class="fc" id="L355">                        matrix[k][i] = matrix[k][j];</span>
-<span class="fc" id="L356">                        matrix[k][j] = cp;</span>
+<span class="fc" id="L341">        List&lt;Integer&gt; swapped = new LinkedList&lt;&gt;();</span>
+<span class="fc bfc" id="L342" title="All 2 branches covered.">        for (int i = 0; i &lt; dim; i++) {</span>
+<span class="fc" id="L343">            int j = i;</span>
+<span class="fc" id="L344">            int x = (amask &amp; i) / amask;</span>
+<span class="fc" id="L345">            int y = (bmask &amp; i) / bmask;</span>
+<span class="fc bfc" id="L346" title="All 2 branches covered.">            if (x != y) {</span>
+<span class="fc" id="L347">                j ^= amask;</span>
+<span class="fc" id="L348">                j ^= bmask;</span>
+<span class="fc bfc" id="L349" title="All 2 branches covered.">                if (!swapped.contains(j)) {</span>
+<span class="fc" id="L350">                    swapped.add(j);</span>
+<span class="fc" id="L351">                    swapped.add(i);</span>
+<span class="fc bfc" id="L352" title="All 2 branches covered.">                    for (int k = 0; k &lt; dim; k++) {</span>
+<span class="fc" id="L353">                        cp = matrix[k][i];</span>
+<span class="fc" id="L354">                        matrix[k][i] = matrix[k][j];</span>
+<span class="fc" id="L355">                        matrix[k][j] = cp;</span>
                     }
                 }
             }
         }
-<span class="fc" id="L361">        return matrix;</span>
+<span class="fc" id="L360">        return matrix;</span>
         
     }
 
@@ -370,37 +369,37 @@ public final class Complex {
      * @return an array of {@link org.redfx.strange.Complex} objects
      */
     public static Complex[][] permutate(Complex[][] matrix, PermutationGate pg) {
-<span class="nc" id="L373">        int a = pg.getIndex1();</span>
-<span class="nc" id="L374">        int b = pg.getIndex2();</span>
-<span class="nc" id="L375">        int amask = 1 &lt;&lt; a;</span>
-<span class="nc" id="L376">        int bmask = 1 &lt;&lt; b;</span>
-<span class="nc" id="L377">        int dim = matrix.length;</span>
+<span class="nc" id="L372">        int a = pg.getIndex1();</span>
+<span class="nc" id="L373">        int b = pg.getIndex2();</span>
+<span class="nc" id="L374">        int amask = 1 &lt;&lt; a;</span>
+<span class="nc" id="L375">        int bmask = 1 &lt;&lt; b;</span>
+<span class="nc" id="L376">        int dim = matrix.length;</span>
    //            System.err.println(&quot;permutate &quot;+a+&quot; and &quot;+b+&quot; on matrix sized &quot;+dim);
 
-<span class="nc" id="L380">        List&lt;Integer&gt; swapped = new LinkedList&lt;&gt;();</span>
-<span class="nc bnc" id="L381" title="All 2 branches missed.">        for (int i = 0; i &lt; dim; i++) {</span>
-<span class="nc" id="L382">            int j = i;</span>
-<span class="nc" id="L383">            int x = (amask &amp; i) / amask;</span>
-<span class="nc" id="L384">            int y = (bmask &amp; i) / bmask;</span>
+<span class="nc" id="L379">        List&lt;Integer&gt; swapped = new LinkedList&lt;&gt;();</span>
+<span class="nc bnc" id="L380" title="All 2 branches missed.">        for (int i = 0; i &lt; dim; i++) {</span>
+<span class="nc" id="L381">            int j = i;</span>
+<span class="nc" id="L382">            int x = (amask &amp; i) / amask;</span>
+<span class="nc" id="L383">            int y = (bmask &amp; i) / bmask;</span>
        //     System.err.println(&quot;x = &quot; + x + &quot;, y = &quot; + y);
-<span class="nc bnc" id="L386" title="All 2 branches missed.">            if (x != y) {</span>
-<span class="nc" id="L387">                j ^= amask;</span>
-<span class="nc" id="L388">                j ^= bmask;</span>
+<span class="nc bnc" id="L385" title="All 2 branches missed.">            if (x != y) {</span>
+<span class="nc" id="L386">                j ^= amask;</span>
+<span class="nc" id="L387">                j ^= bmask;</span>
 
              //   System.err.println(&quot;need to swap rows &quot; + i + &quot; and &quot; + j);
-<span class="nc bnc" id="L391" title="All 2 branches missed.">                if (swapped.contains(j)) {</span>
+<span class="nc bnc" id="L390" title="All 2 branches missed.">                if (swapped.contains(j)) {</span>
              //       System.err.println(&quot;Already swapped those &quot;);
                 } else {
-<span class="nc" id="L394">                    swapped.add(j);</span>
-<span class="nc" id="L395">                    swapped.add(i);</span>
-<span class="nc" id="L396">                    Complex[] rowa = matrix[i];</span>
-<span class="nc" id="L397">                    matrix[i] = matrix[j];</span>
-<span class="nc" id="L398">                    matrix[j] = rowa;</span>
+<span class="nc" id="L393">                    swapped.add(j);</span>
+<span class="nc" id="L394">                    swapped.add(i);</span>
+<span class="nc" id="L395">                    Complex[] rowa = matrix[i];</span>
+<span class="nc" id="L396">                    matrix[i] = matrix[j];</span>
+<span class="nc" id="L397">                    matrix[j] = rowa;</span>
                 }
             }
         }
 
-<span class="nc" id="L403">        return matrix;</span>
+<span class="nc" id="L402">        return matrix;</span>
     }
 
     /**
@@ -412,7 +411,7 @@ public final class Complex {
         if (DEBUG) {
             printArray(ca, System.err);
         }
-<span class="fc" id="L415">    }</span>
+<span class="fc" id="L414">    }</span>
 
     /**
      * &lt;p&gt;printArray.&lt;/p&gt;
@@ -421,11 +420,11 @@ public final class Complex {
      * @param ps a {@link java.io.PrintStream} object
      */
     public static void printArray(Complex[] ca, PrintStream ps) {
-<span class="fc" id="L424">        ps.println(&quot;complex[&quot; + ca.length + &quot;]: &quot;);</span>
-<span class="fc bfc" id="L425" title="All 2 branches covered.">        for (Complex c : ca) {</span>
-<span class="fc" id="L426">            ps.println(&quot;-&gt; &quot; + c);</span>
+<span class="fc" id="L423">        ps.println(&quot;complex[&quot; + ca.length + &quot;]: &quot;);</span>
+<span class="fc bfc" id="L424" title="All 2 branches covered.">        for (Complex c : ca) {</span>
+<span class="fc" id="L425">            ps.println(&quot;-&gt; &quot; + c);</span>
         }
-<span class="fc" id="L428">    }</span>
+<span class="fc" id="L427">    }</span>
 
     /**
      * &lt;p&gt;printMatrix.&lt;/p&gt;
@@ -433,8 +432,8 @@ public final class Complex {
      * @param cm an array of {@link org.redfx.strange.Complex} objects
      */
     public static void printMatrix(Complex[][] cm) {
-<span class="nc" id="L436">        printMatrix(cm, System.err);</span>
-<span class="nc" id="L437">    }</span>
+<span class="nc" id="L435">        printMatrix(cm, System.err);</span>
+<span class="nc" id="L436">    }</span>
     
     /**
      * &lt;p&gt;dbg.&lt;/p&gt;
@@ -445,7 +444,7 @@ public final class Complex {
         if (DEBUG) {
         System.err.println(&quot;[DBG] &quot; + System.currentTimeMillis()%1000000+&quot;: &quot;+s);
         }
-<span class="nc" id="L448">    }</span>
+<span class="nc" id="L447">    }</span>
 
 
     /**
@@ -456,7 +455,7 @@ public final class Complex {
      */
     public static void printMatrix(Complex[][] cm, PrintStream ps) {
         if (!DEBUG) {
-<span class="nc" id="L459">            return;</span>
+<span class="nc" id="L458">            return;</span>
         }
        // Thread.dumpStack();
         ps.println(&quot;complex[&quot; + cm.length + &quot;]: &quot;);
@@ -474,13 +473,13 @@ public final class Complex {
     /** {@inheritDoc} */
     @Override
     public String toString() {
-<span class="fc" id="L477">        float mr = this.r;</span>
-<span class="fc" id="L478">        float mi = this.i;</span>
-<span class="fc bfc" id="L479" title="All 2 branches covered.">        if (Math.abs(mr) &lt; 1e-7) mr = 0;</span>
-<span class="fc bfc" id="L480" title="All 2 branches covered.">        if (Math.abs(mi) &lt; 1e-7) mi = 0;</span>
-<span class="fc bfc" id="L481" title="All 2 branches covered.">        if (Math.abs(mr) &gt; .999999) mr = Math.signum(mr);</span>
-<span class="pc bpc" id="L482" title="1 of 2 branches missed.">        if (Math.abs(mi) &gt; .999999) mi = Math.signum(mi);</span>
-<span class="fc" id="L483">        return &quot;(&quot; + mr + &quot;, &quot; + mi + &quot;)&quot;;</span>
+<span class="fc" id="L476">        float mr = this.r;</span>
+<span class="fc" id="L477">        float mi = this.i;</span>
+<span class="fc bfc" id="L478" title="All 2 branches covered.">        if (Math.abs(mr) &lt; 1e-7) mr = 0;</span>
+<span class="fc bfc" id="L479" title="All 2 branches covered.">        if (Math.abs(mi) &lt; 1e-7) mi = 0;</span>
+<span class="fc bfc" id="L480" title="All 2 branches covered.">        if (Math.abs(mr) &gt; .999999) mr = Math.signum(mr);</span>
+<span class="pc bpc" id="L481" title="1 of 2 branches missed.">        if (Math.abs(mi) &gt; .999999) mi = Math.signum(mi);</span>
+<span class="fc" id="L482">        return &quot;(&quot; + mr + &quot;, &quot; + mi + &quot;)&quot;;</span>
     }
 
 }

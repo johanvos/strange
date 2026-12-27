@@ -43,7 +43,7 @@ Strange,org.redfx.strange.gate,RotationZ,0,10,0,0,0,3,0,2,0,2
 Strange,org.redfx.strange.gate,RotationY,0,10,0,0,0,3,0,2,0,2
 Strange,org.redfx.strange.gate,RotationX,0,10,0,0,0,3,0,2,0,2
 Strange,org.redfx.strange.gate,SingleQubitMatrixGate,0,23,0,0,0,8,0,4,0,4
-Strange,org.redfx.strange.gate,Fourier,10,234,2,18,4,36,2,18,1,9
+Strange,org.redfx.strange.gate,Fourier,10,236,2,20,4,35,2,19,1,9
 Strange,org.redfx.strange.gate,Hadamard,0,39,0,0,0,5,0,3,0,3
 Strange,org.redfx.strange.gate,InformalGate,16,23,0,0,8,6,7,2,7,2
 Strange,org.redfx.strange.gate,ThreeQubitGate,42,59,8,0,12,11,11,7,7,7
