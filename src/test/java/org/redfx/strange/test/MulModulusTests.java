@@ -36,10 +36,12 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 import org.redfx.strange.Complex;
+import org.redfx.strange.ControlledBlockGate;
 import org.redfx.strange.Program;
 import org.redfx.strange.Qubit;
 import org.redfx.strange.Result;
 import org.redfx.strange.Step;
+import org.redfx.strange.gate.Hadamard;
 import org.redfx.strange.gate.MulModulus;
 import org.redfx.strange.gate.X;
 
@@ -136,6 +138,60 @@ public class MulModulusTests extends BaseGateTests {
         Complex[] probs = result.getProbability();
         assertEquals(1, probs[46].abssqr(), 0.0001);
         assertEquals(16, q.length);
+        System.err.println("Complex operations: add = " + Complex.addCnt+", mul = " + Complex.mulCnt 
+              + ", addr = " + Complex.addrCnt+", mulr = " + Complex.addMulrCnt+", muld = " + Complex.mulDCnt);
+    }
+
+    @Tag("performance")
+    @Test
+    public void cmul11x13mod97() { // 11 x 13 mod 97 = 46
+        Complex.resetCounters();
+        Program p = new Program(17);
+        int mul = 13;
+        int N = 97;
+        Step prep = new Step();
+        prep.addGates(new Hadamard(0), new X(1), new X(2), new X(4)); // 11 in high register
+        MulModulus mulModulus = new MulModulus(0, 6, mul, N);
+        ControlledBlockGate cbg = new ControlledBlockGate(mulModulus, 1, 0);
+        Step s = new Step(cbg);
+        p.addStep(prep);
+        p.addStep(s);
+        Result result = runProgram(p);
+        Qubit[] q = result.getQubits();
+        Complex[] probs = result.getProbability();
+        assertEquals(.5, probs[22].abssqr(), 0.0001);
+        assertEquals(.5, probs[93].abssqr(), 0.0001);
+        assertEquals(17, q.length);
+        System.err.println("Complex operations: add = " + Complex.addCnt+", mul = " + Complex.mulCnt 
+              + ", addr = " + Complex.addrCnt+", mulr = " + Complex.addMulrCnt+", muld = " + Complex.mulDCnt);
+    }
+
+    
+    @Tag("performance")
+    @Test
+    public void cmul11x13mod97bis() { // 11 x 13 mod 97 = 46
+        Complex.resetCounters();
+        Program p = new Program(18);
+        int mul = 13;
+        int N = 97;
+        Step prep = new Step();
+        prep.addGates(new Hadamard(0), new X(2), new X(3), new X(5)); // 11 in high register
+        MulModulus mulModulus = new MulModulus(0, 6, mul, N);
+        ControlledBlockGate cbg = new ControlledBlockGate(mulModulus, 2, 0);
+        Step s = new Step(cbg);
+        p.addStep(prep);
+        p.addStep(s);
+        Result result = runProgram(p);
+        Qubit[] q = result.getQubits();
+        Complex[] probs = result.getProbability();
+        for (int i = 0; i < 1 << 18; i++) {
+            if  (probs[i].abssqr() > .01) {
+                System.err.println("PROB "+i+ " = "+probs[i].abssqr());
+            }
+        }
+        assertEquals(.5, probs[44].abssqr(), 0.0001);
+        assertEquals(.5, probs[185].abssqr(), 0.0001);
+        assertEquals(18, q.length);
         System.err.println("Complex operations: add = " + Complex.addCnt+", mul = " + Complex.mulCnt 
               + ", addr = " + Complex.addrCnt+", mulr = " + Complex.addMulrCnt+", muld = " + Complex.mulDCnt);
     }
