@@ -282,7 +282,6 @@ public final class Complex {
 
         return answer;
     }
-
     /**
      * <p>conjugateTranspose.</p>
      *

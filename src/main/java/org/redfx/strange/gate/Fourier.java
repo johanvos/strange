@@ -32,7 +32,6 @@
  */
 package org.redfx.strange.gate;
 
-import java.util.Arrays;
 import org.redfx.strange.Block;
 import org.redfx.strange.BlockGate;
 import org.redfx.strange.Complex;
@@ -92,10 +91,11 @@ public class Fourier extends BlockGate {
             double omega = Math.PI*2/size;
             double den = Math.sqrt(size);
             matrix = new Complex[size][size];
+            double invf = inverse ? -1. : 1.;
             for (int i = 0; i < size; i++) {
                 for (int j = i; j < size; j++) {
                     double alpha = omega *i *j;
-                    matrix[i][j] = new Complex(Math.cos(alpha)/den, Math.sin(alpha)/den);
+                    matrix[i][j] = new Complex(Math.cos(alpha)/den, invf * Math.sin(alpha)/den);
                 }
                 for (int k = 0; k < i; k++) {
                     matrix[i][k] = matrix[k][i];
@@ -118,8 +118,6 @@ public class Fourier extends BlockGate {
     @Override
     public Fourier inverse() {
         this.inverse = !this.inverse;
-        Complex[][] m = getMatrix();
-        this.matrix = Complex.conjugateTranspose(m);
         return this;
     }
     
